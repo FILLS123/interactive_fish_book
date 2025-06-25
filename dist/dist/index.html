@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link type="image/png" sizes="16x16" rel="icon" href="images/icons8-fish-16.png">
+    <title>Интерактивная энциклопедия рыб</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background-color: #000000;
+        }
+
+        #start-container {
+            display: flex;
+            position: absolute;
+            align-items: center;
+            flex-direction: column;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+        }
+
+        #start-title {
+            color: white;
+        }
+
+
+        #start-button {
+            padding: 15px 30px;
+            font-size: 20px;
+            background-color: #2f2f2f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #start-button:hover {
+            background-color: #414141;
+        }
+
+        #canvas-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+        }
+
+        .nav-button {
+            position: absolute;
+            bottom: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #2f2f2f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        #left-button {
+            left: 20px;
+        }
+
+        #right-button {
+            right: 20px;
+        }
+
+        .nav-button:hover {
+            background-color: #414141;
+        }
+
+        .fish-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(61, 61, 61, 0.9);
+            padding: 15px;
+            border-radius: 5px;
+            max-width: 300px;
+            z-index: 100;
+            display: block;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .fish-info-show {
+            opacity: 1;
+        }
+
+        .fish-info h2 {
+            margin-top: 0;
+            color: #ffffff;
+        }
+
+        .fish-info p {
+            margin-bottom: 0;
+            color: #ffffff;
+        }
+
+        #loading-bar {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 20px;
+            background-color: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            display: none;
+            z-index: 101;
+        }
+
+        #loading-progress {
+            height: 100%;
+            width: 0%;
+            background-color: #4CAF50;
+            transition: width 0.3s ease;
+        }
+
+        #loading-text {
+            position: absolute;
+            top: 65%;
+            left: 50%;
+            transform: translate(-50%, 0);
+            color: #333;
+            text-align: center;
+            display: none;
+            z-index: 101;
+        }
+        a {
+            text-decoration: none;
+            color: #b5b5b5;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="start-container">
+        <h2 id="start-title">3D-энциклопедия промышленных рыб камчатки</h2>
+        <button id="start-button">Старт</button>
+    </div>
+
+    <div id="canvas-container"></div>
+    <button id="left-button" class="nav-button" style="display: none;">Предыдущий вид рыбы</button>
+    <button id="right-button" class="nav-button" style="display: none;">Следующий вид рыбы</button>
+    <div class="fish-info" id="fish-info">
+        <h2 id="fish-name">Название рыбы</h2>
+        <p id="fish-description">Описание рыбы...</p>
+        <a id="more-details-link">Подробнее</a>
+    </div>
+
+    <div id="loading-bar">
+        <div id="loading-progress"></div>
+    </div>
+    <div id="loading-text">Загрузка моделей...</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

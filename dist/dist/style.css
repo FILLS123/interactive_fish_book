@@ -1,0 +1,23 @@
+/* Основные стили уже включены в HTML для удобства, 
+но можно вынести их в отдельный файл style.css */
+
+/* Дополнительные стили для улучшения UX */
+#left-button:disabled, #right-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+#left-button:disabled:hover, #right-button:disabled:hover {
+    background-color: #cccccc;
+}
+
+.fish-info {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.fish-info.show {
+    opacity: 1;
+    transform: translateY(0);
+}
